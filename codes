@@ -1,0 +1,167 @@
+# --------------display menu---------------
+def display_menu():
+    print("=" * 42)
+    print("CLASSROOM ATTENDANCE ANALYTICS SYSTEM")
+    print("=" * 42)
+    print("1. Record Attendance")
+    print("2. View Attendance Summary")
+    print("3. Exit")
+# Output
+display_menu()
+
+
+
+
+  #---------- get class information --------
+  def get_class_information():
+    class_name = input("Enter Class Name: ")
+    subject = input("Enter Subject Name: ")
+    total_students = int(input("Enter Total Students: "))
+    return class_name, subject, total_students
+# Output
+class_name, subject, total_students = get_class_information()
+print("\nClass Name:", class_name)
+print("Subject:", subject)
+print("Total Students:", total_students)
+
+
+
+
+  # -------------record attendance-----------------
+  Adef record_attendance(total_students):
+    present = 0
+    absent = 0
+    for i in range(1, total_students + 1):
+        while True:
+            status = input(f"Student {i} (P/A): ").upper()
+            if status == "P":
+                present += 1
+                break
+            elif status == "A":
+                absent += 1
+                break
+            else:
+                print("Invalid Attendance Status.")
+                print("Please Enter Again.")
+                continue
+    return present, absent
+# Output
+present, absent = record_attendance(total_students)
+print("\nPresent Students:", present)
+print("Absent Students:", absent)
+
+
+
+
+
+
+  # ---------------calculate attendance-------------
+  def calculate_attendance(present, absent, total_students):
+    percentage = (present / total_students) * 100
+    if percentage >= 90:
+        status = "Excellent"
+    elif percentage >= 75:
+        status = "Good"
+    else:
+        status = "Poor"
+    return percentage, status
+# Output
+percentage, status = calculate_attendance(
+    present, absent, total_students
+)
+print("Attendance Percentage:", round(percentage,2), "%")
+print("Attendance Status:", status)
+
+
+
+
+  #----------challenges------------#
+
+
+
+
+  #--------- display report-------- ASCII Chart
+  def display_report(class_name, subject, total_students, present, absent, percentage, status):
+    print("\n" + "=" * 42)
+    print("CLASS ATTENDANCE REPORT")
+    print("=" * 42)
+    print(f"Class Name        : {class_name}")
+    print(f"Subject           : {subject}")
+    print(f"Total Students    : {total_students}")
+    print(f"Present Students  : {present}")
+    print(f"Absent Students   : {absent}")
+    print(f"Attendance Rate   : {percentage:.2f}%")
+    print(f"Attendance Status : {status}")
+    # Challenge 1
+    print("\nAttendance Chart")
+    print("Present :", "*" * present)
+    print("Absent  :", "*" * absent)
+# Output
+display_report(
+    class_name,
+    subject,
+    total_students,
+    present,
+    absent,
+    percentage,
+    status
+)
+
+
+
+
+
+
+#------------Complete program-------------------Attendance History
+PPP
+classes_processed = 0
+while True:
+    print("\n" + "=" * 42)
+    print("CLASSROOM ATTENDANCE ANALYTICS SYSTEM")
+    print("=" * 42)
+    print("1. Record Attendance")
+    print("2. Exit")
+    choice = input("Enter Choice: ")
+    if choice == "1":
+        class_name = input("Enter Class Name: ")
+        subject = input("Enter Subject Name: ")
+        total_students = int(input("Enter Total Students: "))
+        present = 0
+        absent = 0
+        for i in range(1, total_students + 1):
+            while True:
+                status = input(f"Student {i} (P/A): ").upper()
+                if status == "P":
+                    present += 1
+                    break
+                elif status == "A":
+                    absent += 1
+                    break
+                else:
+                    print("Invalid Attendance Status.")
+                    continue
+        percentage = (present / total_students) * 100
+        if percentage >= 90:
+            attendance_status = "Excellent"
+        elif percentage >= 75:
+            attendance_status = "Good"
+        else:
+            attendance_status = "Poor"
+        print("\n===== CLASS ATTENDANCE REPORT =====")
+        print("Class Name:", class_name)
+        print("Subject:", subject)
+        print("Total Students:", total_students)
+        print("Present Students:", present)
+        print("Absent Students:", absent)
+        print(f"Attendance Rate: {percentage:.2f}%")
+        print("Attendance Status:", attendance_status)
+        print("\nAttendance Chart")
+        print("Present :", "*" * present)
+        print("Absent  :", "*" * absent)
+        classes_processed += 1
+    elif choice == "2":
+        print("\nClasses Processed:", classes_processed)
+        print("Program Ended.")
+        break
+    else:
+        print("Invalid Choice.")
